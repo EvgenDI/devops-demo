@@ -1,20 +1,23 @@
-name: CI demo
-on:
-  push:
-  pull_request:
+name: CI demo                         # название пайплайна
+on:                                   # события, которые запускают пайплайн
+  push:                               # запускать при пуше в ЛЮБУЮ ветку
+  pull_request:                       # запускать при открытии/обновлении любого PR
 jobs:
-  test:
-    runs-on: ubuntu-latest
+  test:                               # единственный джоб — только тесты
+    runs-on: ubuntu-latest            # запускать на виртуалке с Ubuntu
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4     # клонируем репозиторий в виртуалку
+
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v5 # устанавливаем Python
         with:
-          python-version: "3.12"
+          python-version: "3.12"      # фиксируем версию — чтобы не было сюрпризов
+
       - name: Install test dependencies
         run: |
           python -m pip install --upgrade pip
           pip install pytest
+
       - name: Run tests
-        run: pytest -q
+        run: pytest -q                # запускаем тесты; -q — минимальный вывод
