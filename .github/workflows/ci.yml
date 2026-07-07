@@ -58,5 +58,5 @@ jobs:
     steps:
       - name: Deploy
         run: |
-          IMAGE="${{ needs.build-and-push.outputs.image }}"   # ← берём из output, не пересчитываем
-          echo "kubectl set image deployment/demo-app app=$IMAGE:${{ github.sha }}"
+          IMAGE="${{ needs.build-and-push.outputs.image }}" 
+          echo "kubectl1 set image deployment/demo-app app=$IMAGE:${{ github.sha }}"
